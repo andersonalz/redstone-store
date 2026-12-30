@@ -8979,3 +8979,5 @@ select {
 @scope (.commerce-app) {
   :scope { --green: #d92323; --green-deep: #ad1818; --green-soft: #fff1ef; --paper: #f7f7f7; --paper-soft: #ffffff; --paper-deep: #eeeeee; --card: #ffffff; --ink: #171717; --terracotta: #d92323; --terracotta-deep: #ad1818; }
 }
+
+@scope (.commerce-app) { .catalog-page, .auth-page, .account-page, .cart-page, .checkout-page { background: #f7f7f7; } .catalog-hero { background: #ffffff; } }
