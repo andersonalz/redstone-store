@@ -1,0 +1,35 @@
+#!/bin/sh
+set -eu
+umask 077
+
+script_dir="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+. "$script_dir/lib/release-common.sh"
+for name in RELEASE_ID BACKEND_IMAGE FRONTEND_IMAGE PREVIOUS_BACKEND_IMAGE \
+  PREVIOUS_FRONTEND_IMAGE PREVIOUS_MIGRATION_VERSION TARGET_MIGRATION_VERSION \
+  BACKUP_FILE PRE_MIGRATION_BACKUP_SHA256 RELEASE_MANIFEST_FILE; do
+  release_require_env "$name"
+done
+[ -f "$BACKUP_FILE" ] || release_die 'BACKUP_FILE does not exist.'
+actual_hash="$(release_sha256 "$BACKUP_FILE")"
+[ "$actual_hash" = "$PRE_MIGRATION_BACKUP_SHA256" ] ||
+  release_die 'Manifest backup hash does not match the backup file.'
+for image in "$BACKEND_IMAGE" "$FRONTEND_IMAGE" "$PREVIOUS_BACKEND_IMAGE" "$PREVIOUS_FRONTEND_IMAGE"; do
+  case "$image" in
+    *@sha256:[a-f0-9][a-f0-9]*) ;;
+    *) release_die 'All image references must use immutable @sha256 digests.' ;;
+  esac
+done
+cat >"$RELEASE_MANIFEST_FILE" <<EOF
+RELEASE_ID=$RELEASE_ID
+BACKEND_IMAGE=$BACKEND_IMAGE
+FRONTEND_IMAGE=$FRONTEND_IMAGE
+TARGET_MIGRATION_VERSION=$TARGET_MIGRATION_VERSION
+PREVIOUS_BACKEND_IMAGE=$PREVIOUS_BACKEND_IMAGE
+PREVIOUS_FRONTEND_IMAGE=$PREVIOUS_FRONTEND_IMAGE
+PREVIOUS_MIGRATION_VERSION=$PREVIOUS_MIGRATION_VERSION
+BACKUP_FILE=$BACKUP_FILE
+PRE_MIGRATION_BACKUP_SHA256=$PRE_MIGRATION_BACKUP_SHA256
+CREATED_AT_UTC=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
+EOF
+chmod 600 "$RELEASE_MANIFEST_FILE"
+printf 'RELEASE_MANIFEST=%s\n' "$RELEASE_MANIFEST_FILE"

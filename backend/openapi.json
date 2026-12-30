@@ -1,0 +1,5814 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/admin/carts/reminder-settings": {
+      "get": {
+        "operationId": "CartReminderController_settings",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartReminderSettingsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin cart reminders"
+        ]
+      },
+      "put": {
+        "operationId": "CartReminderController_save",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CartReminderInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartReminderSettingsDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin cart reminders"
+        ]
+      }
+    },
+    "/api/admin/carts/reminder-history": {
+      "get": {
+        "operationId": "CartReminderController_history",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CartReminderHistoryDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin cart reminders"
+        ]
+      }
+    },
+    "/api/journal": {
+      "get": {
+        "operationId": "JournalController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArticlePageDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Journal"
+        ]
+      }
+    },
+    "/api/journal/{slug}": {
+      "get": {
+        "operationId": "JournalController_get",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArticleResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Journal"
+        ]
+      }
+    },
+    "/api/admin/journal": {
+      "get": {
+        "operationId": "AdminJournalController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "draft",
+                "published"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArticlePageDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin journal"
+        ]
+      },
+      "post": {
+        "operationId": "AdminJournalController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArticleResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin journal"
+        ]
+      }
+    },
+    "/api/admin/journal/{id}": {
+      "get": {
+        "operationId": "AdminJournalController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArticleResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin journal"
+        ]
+      },
+      "put": {
+        "operationId": "AdminJournalController_update",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ArticleUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ArticleResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin journal"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminJournalController_remove",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "expectedVersion",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin journal"
+        ]
+      }
+    },
+    "/api/site-content": {
+      "get": {
+        "operationId": "PublicSiteContentController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteContentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Site content"
+        ]
+      }
+    },
+    "/api/admin/site-content": {
+      "get": {
+        "operationId": "AdminSiteContentController_get",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteContentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin site content"
+        ]
+      },
+      "put": {
+        "operationId": "AdminSiteContentController_save",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveSiteContentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SiteContentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin site content"
+        ]
+      }
+    },
+    "/api/account/cart": {
+      "put": {
+        "operationId": "CartObservationController_sync",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CartObservationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account cart"
+        ]
+      }
+    },
+    "/api/admin/carts": {
+      "get": {
+        "operationId": "AdminCartsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "idleMinutes",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 0,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin carts"
+        ]
+      }
+    },
+    "/api/admin/categories": {
+      "get": {
+        "operationId": "AdminCategoryController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CategoryResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin categories"
+        ]
+      },
+      "post": {
+        "operationId": "AdminCategoryController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin categories"
+        ]
+      }
+    },
+    "/api/admin/categories/{key}": {
+      "patch": {
+        "operationId": "AdminCategoryController_update",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CategoryResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin categories"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminCategoryController_remove",
+        "parameters": [
+          {
+            "name": "key",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CategoryDeleteDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin categories"
+        ]
+      }
+    },
+    "/api/catalog/categories": {
+      "get": {
+        "operationId": "CategoryController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CategoryResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/catalog/products": {
+      "get": {
+        "operationId": "CatalogProductsController_list",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "category",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "difficulty",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "mechanical",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "gift",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "$ref": "#/components/schemas/Object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CatalogPageDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Catalog"
+        ]
+      }
+    },
+    "/api/account/overview": {
+      "get": {
+        "operationId": "AccountController_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountOverviewDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/api/account/profile": {
+      "patch": {
+        "operationId": "AccountController_profile",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAccountProfileDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/api/account/addresses": {
+      "get": {
+        "operationId": "AccountController_addresses",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account"
+        ]
+      },
+      "post": {
+        "operationId": "AccountController_createAddress",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddressInputDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/api/account/addresses/{id}": {
+      "patch": {
+        "operationId": "AccountController_updateAddress",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateAddressDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account"
+        ]
+      },
+      "delete": {
+        "operationId": "AccountController_deleteAddress",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/api/account/addresses/{id}/default": {
+      "post": {
+        "operationId": "AccountController_defaultAddress",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Account"
+        ]
+      }
+    },
+    "/api/admin/products": {
+      "get": {
+        "operationId": "AdminController_listProducts",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "default": "",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "all",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "newest",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      },
+      "post": {
+        "operationId": "AdminController_createProduct",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateProductDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/orders": {
+      "get": {
+        "operationId": "AdminController_listOrders",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "minimum": 1,
+              "maximum": 100000,
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "default": "",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "all",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "newest",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/orders/{id}/details": {
+      "get": {
+        "operationId": "AdminController_orderDetails",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/overview": {
+      "get": {
+        "operationId": "AdminController_overview",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOverviewDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/payments": {
+      "get": {
+        "operationId": "AdminController_payments",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminPaymentListDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/products/{id}": {
+      "get": {
+        "operationId": "AdminController_product",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      },
+      "patch": {
+        "operationId": "AdminController_updateProduct",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateProductDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      },
+      "delete": {
+        "operationId": "AdminController_archiveProduct",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiSuccessDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/uploads/products": {
+      "post": {
+        "operationId": "AdminController_uploadProductImages",
+        "parameters": [],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/orders/{id}/status": {
+      "patch": {
+        "operationId": "AdminController_order",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateOrderStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminOrderTransitionResultDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/settings": {
+      "patch": {
+        "operationId": "AdminController_setting",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateGatewaySettingsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiSuccessDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/integrations": {
+      "patch": {
+        "operationId": "AdminController_updateIntegrations",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditPaymentConfigurationDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      },
+      "get": {
+        "operationId": "AdminController_integrations",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/orders/export": {
+      "get": {
+        "operationId": "AdminController_export",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin"
+        ]
+      }
+    },
+    "/api/admin/payment-attempts": {
+      "get": {
+        "operationId": "FinancialReviewController_payments",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "all",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "provider",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "sep",
+                "zarinpal"
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026-12-10",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026-12-10",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancePageDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin Financial Review"
+        ]
+      }
+    },
+    "/api/admin/financial-reviews/search": {
+      "get": {
+        "operationId": "FinancialReviewController_search",
+        "parameters": [
+          {
+            "name": "page",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": 1,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "q",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "maxLength": 100,
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "default": "all",
+              "allOf": [
+                {
+                  "$ref": "#/components/schemas/Object"
+                }
+              ]
+            }
+          },
+          {
+            "name": "provider",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "all",
+                "sep",
+                "zarinpal"
+              ]
+            }
+          },
+          {
+            "name": "sort",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "newest",
+                "oldest"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026-12-10",
+              "type": "string"
+            }
+          },
+          {
+            "name": "to",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "example": "2026-12-10",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FinancePageDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin Financial Review"
+        ]
+      }
+    },
+    "/api/admin/financial-reviews": {
+      "get": {
+        "operationId": "FinancialReviewController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Financial Review"
+        ]
+      }
+    },
+    "/api/admin/payments/{id}/reconcile": {
+      "post": {
+        "operationId": "FinancialReviewController_reconcile",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Financial Review"
+        ]
+      }
+    },
+    "/api/admin/payments/{id}/reverse": {
+      "post": {
+        "operationId": "FinancialReviewController_reversePayment",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Admin Financial Review"
+        ]
+      }
+    },
+    "/api/admin/financial-reviews/{id}/resolve": {
+      "post": {
+        "operationId": "FinancialReviewController_resolve",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ResolveFinancialReviewDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Financial review resolved after a confirmed Paid/Reverse/no-charge outcome."
+          }
+        },
+        "tags": [
+          "Admin Financial Review"
+        ]
+      }
+    },
+    "/api/auth/register": {
+      "post": {
+        "operationId": "AuthController_register",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "operationId": "AuthController_login",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "operationId": "AuthController_logout",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/password-reset/request": {
+      "post": {
+        "operationId": "AuthController_requestPasswordReset",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/password-reset/confirm": {
+      "post": {
+        "operationId": "AuthController_confirmPasswordReset",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PasswordResetConfirmDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/auth/me": {
+      "get": {
+        "operationId": "AuthController_me",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Auth"
+        ]
+      }
+    },
+    "/api/security/csrf": {
+      "get": {
+        "operationId": "CsrfController_token",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CsrfTokenResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Security"
+        ]
+      }
+    },
+    "/api/health/live": {
+      "get": {
+        "operationId": "HealthController_live",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/health/ready": {
+      "get": {
+        "operationId": "HealthController_ready",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Health"
+        ]
+      }
+    },
+    "/api/checkout/shipping-methods": {
+      "get": {
+        "operationId": "OrdersController_shippingMethods",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShippingMethodsResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Checkout and orders"
+        ]
+      }
+    },
+    "/api/checkout/quote": {
+      "post": {
+        "operationId": "OrdersController_quote",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CheckoutQuoteRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutQuoteDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Checkout and orders"
+        ]
+      }
+    },
+    "/api/checkout": {
+      "post": {
+        "operationId": "OrdersController_checkout",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateCheckoutDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Checkout and orders"
+        ]
+      }
+    },
+    "/api/orders/{orderId}/cancel-for-recheckout": {
+      "post": {
+        "operationId": "OrdersController_cancelForRecheckout",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancelForRecheckoutResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Checkout and orders"
+        ]
+      }
+    },
+    "/api/coupons/validate": {
+      "post": {
+        "operationId": "OrdersController_coupon",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ValidateCouponDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CouponValidationResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Checkout and orders"
+        ]
+      }
+    },
+    "/api/orders": {
+      "get": {
+        "operationId": "OrdersController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/OrderListItemDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Checkout and orders"
+        ]
+      }
+    },
+    "/api/orders/{orderNumber}/payment-status": {
+      "get": {
+        "operationId": "OrdersController_paymentStatus",
+        "parameters": [
+          {
+            "name": "orderNumber",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderPaymentStatusDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Checkout and orders"
+        ]
+      }
+    },
+    "/api/orders/{orderNumber}/checkout-snapshot": {
+      "get": {
+        "operationId": "OrdersController_checkoutSnapshot",
+        "parameters": [
+          {
+            "name": "orderNumber",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CheckoutResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Checkout and orders"
+        ]
+      }
+    },
+    "/api/orders/{orderNumber}": {
+      "get": {
+        "operationId": "OrdersController_detail",
+        "parameters": [
+          {
+            "name": "orderNumber",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetailDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Checkout and orders"
+        ]
+      }
+    },
+    "/api/payments/config": {
+      "get": {
+        "operationId": "PaymentsController_config",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentGatewayConfigDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/payments/sep/start/{orderId}": {
+      "post": {
+        "operationId": "PaymentsController_startSep",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartPaymentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/payments/orders/{orderId}/resume": {
+      "get": {
+        "operationId": "PaymentsController_resume",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResumePaymentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/payments/orders/{orderId}/start": {
+      "post": {
+        "operationId": "PaymentsController_startOrder",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartPaymentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/payments/zarinpal/start/{orderId}": {
+      "post": {
+        "operationId": "PaymentsController_startZarinpal",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartPaymentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/payments/zarinpal/callback": {
+      "get": {
+        "operationId": "PaymentsController_zarinpalCallback",
+        "parameters": [],
+        "responses": {
+          "303": {
+            "description": "Persists callback and redirects to the frontend result page."
+          }
+        },
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/payments/orders/{orderId}/retry": {
+      "post": {
+        "operationId": "PaymentsController_retry",
+        "parameters": [
+          {
+            "name": "orderId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "format": "uuid",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartPaymentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/payments/sep/callback": {
+      "get": {
+        "operationId": "PaymentsController_callbackGet",
+        "parameters": [],
+        "responses": {
+          "303": {
+            "description": "Redirects to the frontend result page."
+          }
+        },
+        "tags": [
+          "Payments"
+        ]
+      },
+      "post": {
+        "operationId": "PaymentsController_callbackPost",
+        "parameters": [],
+        "responses": {
+          "303": {
+            "description": "Redirects to the frontend result page."
+          }
+        },
+        "tags": [
+          "Payments"
+        ]
+      }
+    },
+    "/api/products": {
+      "get": {
+        "operationId": "ProductsController_list",
+        "parameters": [
+          {
+            "name": "ids",
+            "required": false,
+            "in": "query",
+            "description": "Comma-separated positive product IDs. When provided, unpublished products are included so carts can identify them.",
+            "schema": {
+              "example": "1,2,3",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Products"
+        ]
+      }
+    },
+    "/api/products/{slug}": {
+      "get": {
+        "operationId": "ProductsController_one",
+        "parameters": [
+          {
+            "name": "slug",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Products"
+        ]
+      }
+    },
+    "/api/orders/{orderNumber}/return": {
+      "post": {
+        "operationId": "ReturnsController_submit",
+        "parameters": [
+          {
+            "name": "orderNumber",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReturnRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerReturnDto"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {
+            "csrf": []
+          }
+        ],
+        "tags": [
+          "Returns"
+        ]
+      }
+    },
+    "/api/admin/returns": {
+      "get": {
+        "operationId": "AdminReturnsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminReturnListDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin returns"
+        ]
+      }
+    },
+    "/api/admin/returns/{id}/status": {
+      "patch": {
+        "operationId": "AdminReturnsController_transition",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateReturnStatusDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdminReturnDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Admin returns"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Redstone API",
+    "description": "Canonical HTTP contract for the Redstone storefront and admin clients.",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "securitySchemes": {
+      "cookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "redstone_session"
+      },
+      "csrf": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-CSRF-Token",
+        "description": "Required for POST, PUT, PATCH and DELETE requests."
+      }
+    },
+    "schemas": {
+      "CartReminderSettingsDto": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "waitMinutes": {
+            "type": "number"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "lastRunAt": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastError": {
+            "type": "string",
+            "nullable": true
+          },
+          "lastSentCount": {
+            "type": "number"
+          },
+          "deliveryReady": {
+            "type": "boolean"
+          },
+          "totalSent": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "enabled",
+          "waitMinutes",
+          "subject",
+          "body",
+          "updatedAt",
+          "lastRunAt",
+          "lastError",
+          "lastSentCount",
+          "deliveryReady",
+          "totalSent"
+        ]
+      },
+      "CartReminderInput": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean"
+          },
+          "waitMinutes": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 43200
+          },
+          "subject": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "expectedUpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "enabled",
+          "waitMinutes",
+          "subject",
+          "body"
+        ]
+      },
+      "Object": {
+        "type": "object",
+        "properties": {}
+      },
+      "CartReminderDeliveryDto": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "episodeId": {
+            "type": "string"
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "nullable": true
+          },
+          "subject": {
+            "type": "string",
+            "nullable": true
+          },
+          "body": {
+            "type": "string",
+            "nullable": true
+          },
+          "sentAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "readAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "messageAvailable": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "userId",
+          "episodeId",
+          "fullName",
+          "email",
+          "phone",
+          "subject",
+          "body",
+          "sentAt",
+          "readAt",
+          "messageAvailable"
+        ]
+      },
+      "CartReminderHistoryDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CartReminderDeliveryDto"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageSize": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "ArticleSummaryDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "authorName": {
+            "type": "string"
+          },
+          "readMinutes": {
+            "type": "number"
+          },
+          "coverUrl": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "number"
+          },
+          "publishedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "excerpt",
+          "category",
+          "authorName",
+          "readMinutes",
+          "coverUrl",
+          "status",
+          "id",
+          "version",
+          "publishedAt",
+          "updatedAt"
+        ]
+      },
+      "ArticlePageDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleSummaryDto"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageSize": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "ArticleSectionDto": {
+        "type": "object",
+        "properties": {
+          "heading": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "heading",
+          "body"
+        ]
+      },
+      "ArticleResponseDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "authorName": {
+            "type": "string"
+          },
+          "readMinutes": {
+            "type": "number"
+          },
+          "coverUrl": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "version": {
+            "type": "number"
+          },
+          "publishedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleSectionDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "excerpt",
+          "category",
+          "authorName",
+          "readMinutes",
+          "coverUrl",
+          "status",
+          "id",
+          "version",
+          "publishedAt",
+          "updatedAt",
+          "content"
+        ]
+      },
+      "ArticleInput": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "authorName": {
+            "type": "string"
+          },
+          "readMinutes": {
+            "type": "number"
+          },
+          "coverUrl": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleSectionDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "excerpt",
+          "category",
+          "authorName",
+          "readMinutes",
+          "coverUrl",
+          "status",
+          "content"
+        ]
+      },
+      "ArticleUpdate": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "excerpt": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "authorName": {
+            "type": "string"
+          },
+          "readMinutes": {
+            "type": "number"
+          },
+          "coverUrl": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "draft",
+              "published"
+            ]
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ArticleSectionDto"
+            }
+          },
+          "expectedVersion": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "excerpt",
+          "category",
+          "authorName",
+          "readMinutes",
+          "coverUrl",
+          "status",
+          "content",
+          "expectedVersion"
+        ]
+      },
+      "ContactContentDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "introduction": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "hours": {
+            "type": "string"
+          },
+          "locationUrl": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "description",
+          "introduction",
+          "phone",
+          "address",
+          "hours",
+          "locationUrl",
+          "note"
+        ]
+      },
+      "PolicySectionDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      },
+      "PolicyContentDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "enum": [
+              "terms",
+              "privacy",
+              "shipping",
+              "returns"
+            ]
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "sections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PolicySectionDto"
+            }
+          }
+        },
+        "required": [
+          "slug",
+          "title",
+          "description",
+          "sections"
+        ]
+      },
+      "SiteContentResponseDto": {
+        "type": "object",
+        "properties": {
+          "contact": {
+            "$ref": "#/components/schemas/ContactContentDto"
+          },
+          "policies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PolicyContentDto"
+            }
+          },
+          "version": {
+            "type": "number"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "contact",
+          "policies",
+          "version",
+          "updatedAt"
+        ]
+      },
+      "SaveSiteContentDto": {
+        "type": "object",
+        "properties": {
+          "contact": {
+            "$ref": "#/components/schemas/ContactContentDto"
+          },
+          "policies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PolicyContentDto"
+            }
+          },
+          "expectedVersion": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "contact",
+          "policies",
+          "expectedVersion"
+        ]
+      },
+      "CartItemInput": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "productId",
+          "quantity"
+        ]
+      },
+      "CartObservationInput": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CartItemInput"
+            }
+          }
+        },
+        "required": [
+          "userId",
+          "items"
+        ]
+      },
+      "CategoryResponseDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "number"
+          },
+          "productCount": {
+            "type": "number"
+          },
+          "publishedCount": {
+            "type": "number"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "sortOrder",
+          "productCount",
+          "updatedAt"
+        ]
+      },
+      "CategoryInputDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "sortOrder": {
+            "type": "object",
+            "default": 0
+          },
+          "expectedUpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ]
+      },
+      "CategoryDeleteDto": {
+        "type": "object",
+        "properties": {
+          "replacementKey": {
+            "type": "string"
+          }
+        }
+      },
+      "ProductColorOptionDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "گردویی",
+            "maxLength": 40
+          },
+          "hex": {
+            "type": "string",
+            "example": "#72533d",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "image": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "priceToman": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "stock": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "productId": {
+            "type": "number"
+          },
+          "availableStock": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "name",
+          "hex"
+        ]
+      },
+      "ProductResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number"
+          },
+          "slug": {
+            "type": "string"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          },
+          "categoryLabel": {
+            "type": "string"
+          },
+          "priceToman": {
+            "type": "number",
+            "example": 1200000
+          },
+          "compareAtPriceToman": {
+            "type": "number",
+            "nullable": true
+          },
+          "rating": {
+            "type": "number",
+            "example": 4.8
+          },
+          "reviews": {
+            "type": "number"
+          },
+          "pieces": {
+            "type": "number"
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "timeLabel": {
+            "type": "string"
+          },
+          "ageLabel": {
+            "type": "string"
+          },
+          "difficulty": {
+            "type": "string"
+          },
+          "giftSuitable": {
+            "type": "boolean",
+            "default": false
+          },
+          "mechanical": {
+            "type": "boolean"
+          },
+          "badge": {
+            "type": "string",
+            "nullable": true
+          },
+          "imagePosition": {
+            "type": "string"
+          },
+          "dimensions": {
+            "type": "string"
+          },
+          "stock": {
+            "type": "number"
+          },
+          "reservedStock": {
+            "type": "number"
+          },
+          "availableStock": {
+            "type": "number"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "colors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductColorOptionDto"
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "slug",
+          "sku",
+          "title",
+          "subtitle",
+          "description",
+          "category",
+          "categoryLabel",
+          "priceToman",
+          "rating",
+          "reviews",
+          "pieces",
+          "minutes",
+          "timeLabel",
+          "ageLabel",
+          "difficulty",
+          "giftSuitable",
+          "mechanical",
+          "imagePosition",
+          "dimensions",
+          "stock",
+          "reservedStock",
+          "availableStock",
+          "published",
+          "images",
+          "updatedAt"
+        ]
+      },
+      "CatalogPageDto": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductResponseDto"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageSize": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "products",
+          "total",
+          "page",
+          "pageSize"
+        ]
+      },
+      "LatestPaymentAttemptDto": {
+        "type": "object",
+        "properties": {
+          "attemptNumber": {
+            "type": "number"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "created",
+              "token_requesting",
+              "token_ready",
+              "redirected",
+              "callback_received",
+              "verify_pending",
+              "verifying",
+              "verify_retry_pending",
+              "succeeded",
+              "failed_confirmed",
+              "canceled_confirmed",
+              "expired",
+              "reverse_pending",
+              "reverse_retry_pending",
+              "reversed",
+              "manual_review",
+              "created",
+              "token_ready",
+              "failed_confirmed",
+              "canceled_confirmed"
+            ]
+          },
+          "referenceNumber": {
+            "type": "object",
+            "nullable": true
+          },
+          "errorCode": {
+            "type": "object",
+            "nullable": true
+          },
+          "errorMessage": {
+            "type": "object",
+            "nullable": true
+          },
+          "failedAt": {
+            "type": "object",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "attemptNumber",
+          "provider",
+          "status",
+          "createdAt"
+        ]
+      },
+      "OrderListItemDto": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "payment_resolution_required",
+              "paid",
+              "processing",
+              "shipped",
+              "delivered",
+              "canceled",
+              "expired",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "paymentStatus": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "paid",
+              "failed",
+              "canceled",
+              "reverse_pending",
+              "reversed",
+              "financial_review",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "totalToman": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "latestPayment": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LatestPaymentAttemptDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "orderId",
+          "orderNumber",
+          "status",
+          "paymentStatus",
+          "totalToman",
+          "createdAt"
+        ]
+      },
+      "AccountOverviewDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "object",
+            "nullable": true
+          },
+          "recentOrders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderListItemDto"
+            }
+          }
+        },
+        "required": [
+          "fullName",
+          "email",
+          "phone",
+          "recentOrders"
+        ]
+      },
+      "UpdateAccountProfileDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "minLength": 2,
+            "maxLength": 100
+          },
+          "phone": {
+            "type": "string",
+            "example": "09121234567"
+          }
+        },
+        "required": [
+          "fullName"
+        ]
+      },
+      "AddressInputDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "خانه"
+          },
+          "recipientName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "example": "09121234567"
+          },
+          "province": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "street": {
+            "type": "string"
+          },
+          "alley": {
+            "type": "string"
+          },
+          "plaque": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string",
+            "example": "1234567890"
+          },
+          "isDefault": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "recipientName",
+          "phone",
+          "province",
+          "city",
+          "street",
+          "plaque",
+          "postalCode"
+        ]
+      },
+      "UpdateAddressDto": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "example": "خانه"
+          },
+          "recipientName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "example": "09121234567"
+          },
+          "province": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "street": {
+            "type": "string"
+          },
+          "alley": {
+            "type": "string"
+          },
+          "plaque": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string",
+            "example": "1234567890"
+          },
+          "isDefault": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "recipientName",
+          "phone",
+          "province",
+          "city",
+          "street",
+          "plaque",
+          "postalCode"
+        ]
+      },
+      "AdminMetricsDto": {
+        "type": "object",
+        "properties": {
+          "totalOrders": {
+            "type": "number"
+          },
+          "paidRevenueToman": {
+            "type": "string",
+            "description": "Gross captured revenue excluding fully refunded orders."
+          },
+          "pendingPaymentOrders": {
+            "type": "number"
+          },
+          "processingOrders": {
+            "type": "number"
+          },
+          "shippedOrders": {
+            "type": "number"
+          },
+          "failedPayments": {
+            "type": "number"
+          },
+          "openReturns": {
+            "type": "number"
+          },
+          "lowStockProducts": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "totalOrders",
+          "paidRevenueToman",
+          "pendingPaymentOrders",
+          "processingOrders",
+          "shippedOrders",
+          "failedPayments",
+          "openReturns",
+          "lowStockProducts"
+        ]
+      },
+      "AdminOrderDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "payment_resolution_required",
+              "paid",
+              "processing",
+              "shipped",
+              "delivered",
+              "canceled",
+              "expired",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "paymentStatus": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "paid",
+              "failed",
+              "canceled",
+              "reverse_pending",
+              "reversed",
+              "financial_review",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "recipientName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "totalToman": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "carrier": {
+            "type": "string",
+            "nullable": true
+          },
+          "trackingCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "shippedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "orderNumber",
+          "status",
+          "paymentStatus",
+          "recipientName",
+          "phone",
+          "totalToman",
+          "createdAt"
+        ]
+      },
+      "AdminProductDto": {
+        "type": "object",
+        "properties": {
+          "mainImage": {
+            "type": "string",
+            "nullable": true
+          },
+          "id": {
+            "type": "number"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "priceToman": {
+            "type": "number"
+          },
+          "stock": {
+            "type": "number"
+          },
+          "reservedStock": {
+            "type": "number"
+          },
+          "availableStock": {
+            "type": "number"
+          },
+          "published": {
+            "type": "boolean"
+          },
+          "categoryLabel": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "sku",
+          "title",
+          "priceToman",
+          "stock",
+          "reservedStock",
+          "availableStock",
+          "published",
+          "categoryLabel"
+        ]
+      },
+      "AdminOverviewDto": {
+        "type": "object",
+        "properties": {
+          "metrics": {
+            "$ref": "#/components/schemas/AdminMetricsDto"
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminOrderDto"
+            }
+          },
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminProductDto"
+            }
+          }
+        },
+        "required": [
+          "metrics",
+          "orders",
+          "products"
+        ]
+      },
+      "AdminPaymentAttemptDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "attemptNumber": {
+            "type": "number"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "amountRial": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "created",
+              "token_requesting",
+              "token_ready",
+              "redirected",
+              "callback_received",
+              "verify_pending",
+              "verifying",
+              "verify_retry_pending",
+              "succeeded",
+              "failed_confirmed",
+              "canceled_confirmed",
+              "expired",
+              "reverse_pending",
+              "reverse_retry_pending",
+              "reversed",
+              "manual_review",
+              "created",
+              "token_ready",
+              "failed_confirmed",
+              "canceled_confirmed"
+            ]
+          },
+          "referenceNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "rrn": {
+            "type": "string",
+            "nullable": true
+          },
+          "traceNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paidAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "orderNumber",
+          "attemptNumber",
+          "provider",
+          "amountRial",
+          "status",
+          "createdAt"
+        ]
+      },
+      "AdminPaymentListDto": {
+        "type": "object",
+        "properties": {
+          "payments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminPaymentAttemptDto"
+            }
+          }
+        },
+        "required": [
+          "payments"
+        ]
+      },
+      "ProductColorDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "گردویی",
+            "maxLength": 40
+          },
+          "hex": {
+            "type": "string",
+            "example": "#72533d",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "image": {
+            "type": "string",
+            "maxLength": 2048
+          },
+          "priceToman": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "stock": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 2147483647
+          }
+        },
+        "required": [
+          "name",
+          "hex"
+        ]
+      },
+      "CreateProductDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "mechanical-train"
+          },
+          "sku": {
+            "type": "string",
+            "example": "ARV-TRAIN-001"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string",
+            "default": ""
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "category": {
+            "type": "string"
+          },
+          "categoryLabel": {
+            "type": "string"
+          },
+          "priceToman": {
+            "type": "number",
+            "minimum": 0
+          },
+          "compareAtPriceToman": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0
+          },
+          "rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5,
+            "default": 5
+          },
+          "reviews": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "pieces": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "minutes": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "timeLabel": {
+            "type": "string",
+            "default": ""
+          },
+          "ageLabel": {
+            "type": "string",
+            "default": ""
+          },
+          "difficulty": {
+            "type": "string"
+          },
+          "badge": {
+            "type": "string",
+            "nullable": true
+          },
+          "imagePosition": {
+            "type": "string",
+            "default": "top-right"
+          },
+          "mechanical": {
+            "type": "boolean",
+            "default": false
+          },
+          "giftSuitable": {
+            "type": "boolean",
+            "default": false
+          },
+          "stock": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "dimensions": {
+            "type": "string",
+            "default": ""
+          },
+          "images": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "colors": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductColorDto"
+            }
+          },
+          "published": {
+            "type": "boolean",
+            "default": true
+          }
+        },
+        "required": [
+          "slug",
+          "sku",
+          "title",
+          "category",
+          "categoryLabel",
+          "priceToman",
+          "difficulty"
+        ]
+      },
+      "UpdateProductDto": {
+        "type": "object",
+        "properties": {
+          "slug": {
+            "type": "string",
+            "example": "mechanical-train"
+          },
+          "sku": {
+            "type": "string",
+            "example": "ARV-TRAIN-001"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string",
+            "default": ""
+          },
+          "description": {
+            "type": "string",
+            "default": ""
+          },
+          "category": {
+            "type": "string"
+          },
+          "categoryLabel": {
+            "type": "string"
+          },
+          "priceToman": {
+            "type": "number",
+            "minimum": 0
+          },
+          "compareAtPriceToman": {
+            "type": "number",
+            "nullable": true,
+            "minimum": 0
+          },
+          "rating": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 5,
+            "default": 5
+          },
+          "reviews": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "pieces": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "minutes": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "timeLabel": {
+            "type": "string",
+            "default": ""
+          },
+          "ageLabel": {
+            "type": "string",
+            "default": ""
+          },
+          "difficulty": {
+            "type": "string"
+          },
+          "badge": {
+            "type": "string",
+            "nullable": true
+          },
+          "imagePosition": {
+            "type": "string",
+            "default": "top-right"
+          },
+          "mechanical": {
+            "type": "boolean",
+            "default": false
+          },
+          "giftSuitable": {
+            "type": "boolean",
+            "default": false
+          },
+          "stock": {
+            "type": "number",
+            "minimum": 0,
+            "default": 0
+          },
+          "dimensions": {
+            "type": "string",
+            "default": ""
+          },
+          "images": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "colors": {
+            "maxItems": 12,
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductColorDto"
+            }
+          },
+          "published": {
+            "type": "boolean",
+            "default": true
+          },
+          "expectedUpdatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "ApiSuccessDto": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          }
+        },
+        "required": [
+          "ok"
+        ]
+      },
+      "UpdateOrderStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "payment_resolution_required",
+              "paid",
+              "processing",
+              "shipped",
+              "delivered",
+              "canceled",
+              "expired",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "carrier": {
+            "type": "string"
+          },
+          "trackingCode": {
+            "type": "string"
+          },
+          "shippedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "status"
+        ]
+      },
+      "AdminOrderTransitionResultDto": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "example": true
+          },
+          "oldStatus": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "payment_resolution_required",
+              "paid",
+              "processing",
+              "shipped",
+              "delivered",
+              "canceled",
+              "expired",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "newStatus": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "payment_resolution_required",
+              "paid",
+              "processing",
+              "shipped",
+              "delivered",
+              "canceled",
+              "expired",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderNumber": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ok",
+          "oldStatus",
+          "newStatus",
+          "orderId",
+          "orderNumber"
+        ]
+      },
+      "UpdateGatewaySettingsDto": {
+        "type": "object",
+        "properties": {
+          "activeGateway": {
+            "type": "string",
+            "enum": [
+              "sep"
+            ]
+          }
+        },
+        "required": [
+          "activeGateway"
+        ]
+      },
+      "EditPaymentConfigurationDto": {
+        "type": "object",
+        "properties": {
+          "values": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "values"
+        ]
+      },
+      "FinanceActionsDto": {
+        "type": "object",
+        "properties": {
+          "canReconcile": {
+            "type": "boolean"
+          },
+          "canReverse": {
+            "type": "boolean"
+          },
+          "resolutions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "canReconcile",
+          "canReverse",
+          "resolutions"
+        ]
+      },
+      "FinanceRowDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "attemptId": {
+            "type": "string"
+          },
+          "orderId": {
+            "type": "string"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "recipientName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "attemptNumber": {
+            "type": "number"
+          },
+          "provider": {
+            "type": "string"
+          },
+          "amountRial": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          },
+          "referenceNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "rrn": {
+            "type": "string",
+            "nullable": true
+          },
+          "traceNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "errorMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paidAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "nextRetryAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "verifyAttemptCount": {
+            "type": "number"
+          },
+          "reverseAttemptCount": {
+            "type": "number"
+          },
+          "reviewStatus": {
+            "type": "string",
+            "enum": [
+              "open",
+              "resolved"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "details": {
+            "type": "object",
+            "nullable": true
+          },
+          "resolution": {
+            "type": "string",
+            "nullable": true
+          },
+          "resolutionNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "resolvedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "resolvedByName": {
+            "type": "string",
+            "nullable": true
+          },
+          "actions": {
+            "$ref": "#/components/schemas/FinanceActionsDto"
+          }
+        },
+        "required": [
+          "id",
+          "attemptId",
+          "orderId",
+          "orderNumber",
+          "recipientName",
+          "phone",
+          "attemptNumber",
+          "provider",
+          "amountRial",
+          "status",
+          "referenceNumber",
+          "rrn",
+          "traceNumber",
+          "errorCode",
+          "errorMessage",
+          "createdAt",
+          "paidAt",
+          "nextRetryAt",
+          "verifyAttemptCount",
+          "reverseAttemptCount",
+          "actions"
+        ]
+      },
+      "FinancePageDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FinanceRowDto"
+            }
+          },
+          "total": {
+            "type": "number"
+          },
+          "page": {
+            "type": "number"
+          },
+          "pageSize": {
+            "type": "number"
+          },
+          "summary": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "checkedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "items",
+          "total",
+          "page",
+          "pageSize",
+          "summary",
+          "checkedAt"
+        ]
+      },
+      "ResolveFinancialReviewDto": {
+        "type": "object",
+        "properties": {
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "paid",
+              "reversed",
+              "no_charge_confirmed"
+            ]
+          },
+          "note": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 2000
+          }
+        },
+        "required": [
+          "resolution",
+          "note"
+        ]
+      },
+      "Credentials": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "customer@example.com"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8
+          },
+          "fullName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "password"
+        ]
+      },
+      "PasswordResetRequestDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "customer@example.com"
+          }
+        },
+        "required": [
+          "email"
+        ]
+      },
+      "PasswordResetConfirmDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string",
+            "minLength": 8,
+            "maxLength": 128
+          }
+        },
+        "required": [
+          "token",
+          "password"
+        ]
+      },
+      "CsrfTokenResponseDto": {
+        "type": "object",
+        "properties": {
+          "token": {
+            "type": "string",
+            "description": "Mirror this token in the X-CSRF-Token header on unsafe requests."
+          }
+        },
+        "required": [
+          "token"
+        ]
+      },
+      "ShippingMethodOptionDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "post",
+              "tipax"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "priceToman": {
+            "type": "number",
+            "minimum": 0
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "estimatedDaysMin": {
+            "type": "number",
+            "minimum": 1
+          },
+          "estimatedDaysMax": {
+            "type": "number",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "priceToman",
+          "enabled",
+          "estimatedDaysMin",
+          "estimatedDaysMax"
+        ]
+      },
+      "ShippingMethodsResponseDto": {
+        "type": "object",
+        "properties": {
+          "methods": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ShippingMethodOptionDto"
+            }
+          }
+        },
+        "required": [
+          "methods"
+        ]
+      },
+      "CheckoutItemDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number"
+          },
+          "quantity": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 100
+          }
+        },
+        "required": [
+          "productId",
+          "quantity"
+        ]
+      },
+      "CheckoutQuoteRequestDto": {
+        "type": "object",
+        "properties": {
+          "shippingMethod": {
+            "type": "string",
+            "enum": [
+              "post",
+              "tipax"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CheckoutItemDto"
+            }
+          },
+          "couponCode": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "shippingMethod",
+          "items"
+        ]
+      },
+      "CheckoutQuoteLineDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unitPriceToman": {
+            "type": "number"
+          },
+          "lineTotalToman": {
+            "type": "number"
+          },
+          "availableStock": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "productId",
+          "sku",
+          "title",
+          "quantity",
+          "unitPriceToman",
+          "lineTotalToman",
+          "availableStock"
+        ]
+      },
+      "CheckoutQuoteCouponDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "discountToman": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "discountToman"
+        ]
+      },
+      "CheckoutQuoteDto": {
+        "type": "object",
+        "properties": {
+          "subtotalToman": {
+            "type": "number"
+          },
+          "shippingToman": {
+            "type": "number"
+          },
+          "discountToman": {
+            "type": "number"
+          },
+          "totalToman": {
+            "type": "number"
+          },
+          "canonicalVersion": {
+            "type": "number",
+            "example": 1
+          },
+          "quoteId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "quoteHash": {
+            "type": "string"
+          },
+          "catalogUpdatedAt": {
+            "type": "string"
+          },
+          "expiresAt": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CheckoutQuoteLineDto"
+            }
+          },
+          "coupon": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CheckoutQuoteCouponDto"
+              }
+            ]
+          },
+          "amountRial": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "subtotalToman",
+          "shippingToman",
+          "discountToman",
+          "totalToman",
+          "canonicalVersion",
+          "quoteId",
+          "quoteHash",
+          "catalogUpdatedAt",
+          "expiresAt",
+          "items",
+          "amountRial"
+        ]
+      },
+      "CheckoutRecipientDto": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string"
+          },
+          "lastName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string",
+            "example": "09121234567"
+          },
+          "email": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName",
+          "phone"
+        ]
+      },
+      "CheckoutAddressDto": {
+        "type": "object",
+        "properties": {
+          "province": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "province",
+          "city",
+          "address",
+          "postalCode"
+        ]
+      },
+      "CreateCheckoutDto": {
+        "type": "object",
+        "properties": {
+          "shippingMethod": {
+            "type": "string",
+            "enum": [
+              "post",
+              "tipax"
+            ]
+          },
+          "acceptedQuoteId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "acceptedQuoteHash": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CheckoutItemDto"
+            }
+          },
+          "paymentProvider": {
+            "type": "string",
+            "enum": [
+              "sep",
+              "zarinpal"
+            ]
+          },
+          "couponCode": {
+            "type": "string"
+          },
+          "recipient": {
+            "$ref": "#/components/schemas/CheckoutRecipientDto"
+          },
+          "address": {
+            "$ref": "#/components/schemas/CheckoutAddressDto"
+          },
+          "idempotencyKey": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "shippingMethod",
+          "acceptedQuoteId",
+          "acceptedQuoteHash",
+          "items",
+          "paymentProvider",
+          "recipient",
+          "address",
+          "idempotencyKey"
+        ]
+      },
+      "CheckoutSnapshotLineDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unitPriceToman": {
+            "type": "number"
+          },
+          "lineTotalToman": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "productId",
+          "sku",
+          "title",
+          "quantity",
+          "unitPriceToman",
+          "lineTotalToman"
+        ]
+      },
+      "CheckoutSnapshotCouponDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "discountToman": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "discountToman"
+        ]
+      },
+      "CheckoutTotalsDto": {
+        "type": "object",
+        "properties": {
+          "subtotalToman": {
+            "type": "number"
+          },
+          "shippingToman": {
+            "type": "number"
+          },
+          "discountToman": {
+            "type": "number"
+          },
+          "totalToman": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "subtotalToman",
+          "shippingToman",
+          "discountToman",
+          "totalToman"
+        ]
+      },
+      "CheckoutResponseDto": {
+        "type": "object",
+        "properties": {
+          "checkoutCanonicalVersion": {
+            "type": "number",
+            "example": 1
+          },
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "payment_resolution_required",
+              "paid",
+              "processing",
+              "shipped",
+              "delivered",
+              "canceled",
+              "expired",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CheckoutSnapshotLineDto"
+            }
+          },
+          "recipient": {
+            "$ref": "#/components/schemas/CheckoutRecipientDto"
+          },
+          "address": {
+            "$ref": "#/components/schemas/CheckoutAddressDto"
+          },
+          "shippingMethod": {
+            "type": "string"
+          },
+          "coupon": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CheckoutSnapshotCouponDto"
+              }
+            ]
+          },
+          "subtotalToman": {
+            "type": "number"
+          },
+          "discountToman": {
+            "type": "number"
+          },
+          "shippingToman": {
+            "type": "number"
+          },
+          "totalToman": {
+            "type": "number"
+          },
+          "amountRial": {
+            "type": "string"
+          },
+          "reservationExpiresAt": {
+            "type": "string"
+          },
+          "checkoutRequestHash": {
+            "type": "string"
+          },
+          "quote": {
+            "$ref": "#/components/schemas/CheckoutTotalsDto"
+          }
+        },
+        "required": [
+          "orderId",
+          "orderNumber",
+          "status",
+          "items",
+          "recipient",
+          "address",
+          "shippingMethod",
+          "subtotalToman",
+          "discountToman",
+          "shippingToman",
+          "totalToman",
+          "amountRial",
+          "reservationExpiresAt",
+          "checkoutRequestHash",
+          "quote"
+        ]
+      },
+      "CancelForRecheckoutResponseDto": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "payment_resolution_required",
+              "paid",
+              "processing",
+              "shipped",
+              "delivered",
+              "canceled",
+              "expired",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "releasedAt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderId",
+          "orderNumber",
+          "status",
+          "releasedAt"
+        ]
+      },
+      "ValidateCouponDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "subtotalToman": {
+            "type": "number",
+            "minimum": 0
+          }
+        },
+        "required": [
+          "code",
+          "subtotalToman"
+        ]
+      },
+      "CouponValidationResponseDto": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "discountToman": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "code",
+          "title",
+          "discountToman"
+        ]
+      },
+      "OrderPaymentStatusDto": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "orderStatus": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "payment_resolution_required",
+              "paid",
+              "processing",
+              "shipped",
+              "delivered",
+              "canceled",
+              "expired",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "paymentStatus": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "paid",
+              "failed",
+              "canceled",
+              "reverse_pending",
+              "reversed",
+              "financial_review",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "latestPayment": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LatestPaymentAttemptDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "orderId",
+          "orderNumber",
+          "orderStatus",
+          "paymentStatus"
+        ]
+      },
+      "CustomerReturnDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "approved",
+              "rejected",
+              "received",
+              "refund_pending",
+              "refunded",
+              "refund_failed",
+              "canceled"
+            ]
+          },
+          "refundReference": {
+            "type": "string",
+            "nullable": true
+          },
+          "refundAmountRial": {
+            "type": "string",
+            "nullable": true
+          },
+          "refundRequestedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "refundedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "refundFailedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "reason",
+          "status",
+          "createdAt",
+          "updatedAt"
+        ]
+      },
+      "OrderLineDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "number"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "unitPriceToman": {
+            "type": "string"
+          },
+          "lineTotalToman": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "productId",
+          "sku",
+          "title",
+          "quantity",
+          "unitPriceToman",
+          "lineTotalToman"
+        ]
+      },
+      "OrderDetailDto": {
+        "type": "object",
+        "properties": {
+          "orderId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending_payment",
+              "payment_resolution_required",
+              "paid",
+              "processing",
+              "shipped",
+              "delivered",
+              "canceled",
+              "expired",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "paymentStatus": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "paid",
+              "failed",
+              "canceled",
+              "reverse_pending",
+              "reversed",
+              "financial_review",
+              "refund_pending",
+              "refunded"
+            ]
+          },
+          "totalToman": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "latestPayment": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/LatestPaymentAttemptDto"
+              }
+            ]
+          },
+          "subtotalToman": {
+            "type": "string"
+          },
+          "shippingToman": {
+            "type": "string"
+          },
+          "discountToman": {
+            "type": "string"
+          },
+          "recipientName": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "province": {
+            "type": "string"
+          },
+          "city": {
+            "type": "string"
+          },
+          "address": {
+            "type": "string"
+          },
+          "postalCode": {
+            "type": "string"
+          },
+          "unit": {
+            "type": "string"
+          },
+          "carrier": {
+            "type": "object",
+            "nullable": true
+          },
+          "trackingCode": {
+            "type": "object",
+            "nullable": true
+          },
+          "returnRequest": {
+            "nullable": true,
+            "type": "object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CustomerReturnDto"
+              }
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLineDto"
+            }
+          },
+          "checkoutRequestHash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "orderId",
+          "orderNumber",
+          "status",
+          "paymentStatus",
+          "totalToman",
+          "createdAt",
+          "subtotalToman",
+          "shippingToman",
+          "discountToman",
+          "recipientName",
+          "phone",
+          "province",
+          "city",
+          "address",
+          "postalCode",
+          "unit",
+          "items",
+          "checkoutRequestHash"
+        ]
+      },
+      "PaymentGatewayItemDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "sep",
+              "zarinpal"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "environment": {
+            "type": "string",
+            "enum": [
+              "sandbox",
+              "production"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "enabled",
+          "environment"
+        ]
+      },
+      "PaymentGatewayConfigDto": {
+        "type": "object",
+        "properties": {
+          "defaultGateway": {
+            "type": "string",
+            "enum": [
+              "sep",
+              "zarinpal"
+            ],
+            "nullable": true
+          },
+          "gateways": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaymentGatewayItemDto"
+            }
+          }
+        },
+        "required": [
+          "gateways"
+        ]
+      },
+      "PaymentRedirectDto": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "type": "string",
+            "enum": [
+              "POST",
+              "GET"
+            ]
+          },
+          "url": {
+            "type": "string"
+          },
+          "fields": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "method",
+          "url",
+          "fields"
+        ]
+      },
+      "StartPaymentResponseDto": {
+        "type": "object",
+        "properties": {
+          "paymentTransactionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "attemptNumber": {
+            "type": "number",
+            "minimum": 1
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "sep",
+              "zarinpal"
+            ]
+          },
+          "redirect": {
+            "$ref": "#/components/schemas/PaymentRedirectDto"
+          }
+        },
+        "required": [
+          "paymentTransactionId",
+          "attemptNumber",
+          "provider",
+          "redirect"
+        ]
+      },
+      "ResumePaymentResponseDto": {
+        "type": "object",
+        "properties": {
+          "paymentTransactionId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "attemptNumber": {
+            "type": "number",
+            "minimum": 1
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "sep",
+              "zarinpal"
+            ]
+          },
+          "redirect": {
+            "$ref": "#/components/schemas/PaymentRedirectDto"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "resumed"
+            ]
+          }
+        },
+        "required": [
+          "paymentTransactionId",
+          "attemptNumber",
+          "provider",
+          "redirect",
+          "state"
+        ]
+      },
+      "ProductListResponseDto": {
+        "type": "object",
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductResponseDto"
+            }
+          }
+        },
+        "required": [
+          "products"
+        ]
+      },
+      "ReturnRequestDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "cancel",
+              "return"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "reason"
+        ]
+      },
+      "AdminReturnDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "approved",
+              "rejected",
+              "received",
+              "refund_pending",
+              "refunded",
+              "refund_failed",
+              "canceled"
+            ]
+          },
+          "refundReference": {
+            "type": "string",
+            "nullable": true
+          },
+          "refundAmountRial": {
+            "type": "string",
+            "nullable": true
+          },
+          "refundRequestedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "refundedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "refundFailedAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "orderNumber": {
+            "type": "string"
+          },
+          "recipientName": {
+            "type": "string"
+          },
+          "adminNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "refundError": {
+            "type": "string",
+            "nullable": true
+          },
+          "inventoryRestoredAt": {
+            "type": "string",
+            "nullable": true,
+            "format": "date-time"
+          },
+          "allowedTransitions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "submitted",
+                "approved",
+                "rejected",
+                "received",
+                "refund_pending",
+                "refunded",
+                "refund_failed",
+                "canceled"
+              ]
+            }
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "reason",
+          "status",
+          "createdAt",
+          "updatedAt",
+          "orderNumber",
+          "recipientName",
+          "allowedTransitions"
+        ]
+      },
+      "AdminReturnListDto": {
+        "type": "object",
+        "properties": {
+          "returns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdminReturnDto"
+            }
+          }
+        },
+        "required": [
+          "returns"
+        ]
+      },
+      "UpdateReturnStatusDto": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "submitted",
+              "approved",
+              "rejected",
+              "received",
+              "refund_pending",
+              "refunded",
+              "refund_failed",
+              "canceled"
+            ]
+          },
+          "adminNote": {
+            "type": "string",
+            "nullable": true
+          },
+          "refundReference": {
+            "type": "string",
+            "nullable": true
+          },
+          "refundAmountRial": {
+            "type": "string",
+            "nullable": true,
+            "description": "Positive integer Rial amount. Defaults to the full order amount."
+          },
+          "refundError": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "status"
+        ]
+      }
+    }
+  }
+}

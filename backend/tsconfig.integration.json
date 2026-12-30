@@ -1,0 +1,17 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "declaration": false,
+    "esModuleInterop": true,
+    "incremental": false,
+    "noEmit": true,
+    "types": ["node", "jest"]
+  },
+  "include": [
+    "src/**/*.ts",
+    "test/fixtures/**/*.ts",
+    "test/helpers/**/*.ts",
+    "test/integration/**/*.ts",
+    "jest.config.integration.ts"
+  ]
+}

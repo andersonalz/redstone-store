@@ -1,0 +1,10 @@
+node_modules
+.next
+.next-production
+.git
+.env*
+backend
+doc
+*.zip
+*.log
+*.tsbuildinfo

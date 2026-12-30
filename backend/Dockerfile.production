@@ -1,0 +1,35 @@
+# syntax=docker/dockerfile:1.7
+FROM node:24-bookworm-slim AS dependencies
+ARG PNPM_VERSION=10.34.5
+ARG COREPACK_VERSION=0.35.0
+WORKDIR /app
+RUN npm install --global corepack@${COREPACK_VERSION} \
+  && corepack enable \
+  && corepack install --global pnpm@${PNPM_VERSION}
+COPY package.json package-lock.json ./
+RUN --mount=type=cache,id=arvico-backend-pnpm,target=/pnpm/store \
+  pnpm config set store-dir /pnpm/store \
+  && pnpm import \
+  && pnpm install --frozen-lockfile
+
+FROM dependencies AS build
+COPY nest-cli.json tsconfig.json tsconfig.integration.json ./
+COPY src ./src
+RUN pnpm run build && pnpm prune --prod
+
+FROM node:24-bookworm-slim AS runtime
+ENV NODE_ENV=production PORT=3001
+WORKDIR /app
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends ca-certificates dumb-init \
+  && rm -rf /var/lib/apt/lists/* \
+  && mkdir -p /app/tmp \
+  && chown -R node:node /app
+COPY --from=build --chown=node:node /app/node_modules ./node_modules
+COPY --from=build --chown=node:node /app/dist ./dist
+COPY --chown=node:node package.json ./
+COPY --chown=node:node scripts/migrate-production.sh ./scripts/migrate-production.sh
+USER node
+EXPOSE 3001
+ENTRYPOINT ["dumb-init", "--"]
+CMD ["node", "dist/main.js"]

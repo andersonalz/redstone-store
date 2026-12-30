@@ -1,0 +1,33 @@
+name: Verify RedStone
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  source-and-runtime:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.5
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm build
+      - run: pnpm install --frozen-lockfile
+        working-directory: backend
+      - run: pnpm verify:commerce
+        working-directory: backend
+      - run: pnpm verify:redstone
+        working-directory: backend
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build --build-arg NEXT_PUBLIC_SITE_URL=https://redstone.example.com -t redstone-frontend .
+      - run: docker build -f backend/Dockerfile.production -t redstone-backend backend

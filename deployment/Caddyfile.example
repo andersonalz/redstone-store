@@ -1,0 +1,5 @@
+# Add this virtual host to the existing server proxy after setting the domain.
+redstone.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3100
+}
