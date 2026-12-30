@@ -3,7 +3,6 @@ node_modules
 .next-production
 .git
 .env*
-backend
 doc
 *.zip
 *.log

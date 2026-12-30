@@ -2,6 +2,14 @@
 
 وب‌سایت فارسی و راست‌به‌چپ فروش دستگاه برش سنگ و قطعات یدکی، با Next.js و بک‌اند مستقل NestJS/PostgreSQL.
 
+## ساختار پروژه
+
+- `frontend/` سورس، وابستگی‌ها و تنظیمات Next.js
+- `backend/` بک‌اند NestJS و migrationهای دیتابیس
+- `deployment/` تنظیمات reverse proxy
+- `docs/` مستندات استقرار
+- `docker-compose.production.yml` اجرای مستقل سرویس‌ها
+
 ## امکانات
 
 - صفحات معرفی محصول، قابلیت‌ها، مشخصات فنی، کاربردها و خدمات
@@ -21,11 +29,11 @@
 Node.js 24 و pnpm 10.34.5 لازم است.
 
 ```bash
-pnpm install --frozen-lockfile
+pnpm --dir frontend install --frozen-lockfile
 pnpm --dir backend install --frozen-lockfile
 ```
 
-فایل `.env.example` ریشه و `backend/.env.example` را برای محیط محلی کپی کنید. در بک‌اند، آدرس یک دیتابیس PostgreSQL مختص رداستون، SESSION_SECRET مستقل، و اطلاعات مدیر اولیه را تنظیم کنید. پورت API پیش‌فرض اتصال فرانت‌اند 3101 است.
+فایل `frontend/.env.example` و `backend/.env.example` را برای محیط محلی کپی کنید. در بک‌اند، آدرس یک دیتابیس PostgreSQL مختص رداستون، SESSION_SECRET مستقل، و اطلاعات مدیر اولیه را تنظیم کنید. پورت API پیش‌فرض اتصال فرانت‌اند 3101 است.
 
 ```bash
 cd backend
@@ -36,7 +44,7 @@ pnpm start:dev
 در ترمینال دیگر از ریشه پروژه اجرا کنید.
 
 ```bash
-pnpm dev
+pnpm --dir frontend dev
 ```
 
 در نخستین اجرا قیمت یا موجودی واقعی از پیش تعریف نشده است. مدیر در `/admin/categories` و `/admin/products/new` محصولات دستگاه و قطعات را ایجاد و پس از تأیید اطلاعات منتشر می‌کند. برای محصول معرفی‌شده در صفحات عمومی از slug برابر `rs-2000` استفاده کنید.
@@ -47,13 +55,13 @@ pnpm dev
 pnpm --dir backend dev:local
 ```
 
-این دستور API را روی پورت 3101 اجرا می‌کند و دیتابیس ماندگار توسعه در `backend/.local/database` می‌سازد. اطلاعات مدیر به‌صورت تصادفی تولید و در `backend/.local/admin.json` ذخیره می‌شود. این پوشه در Git و Docker قرار نمی‌گیرد. فرانت‌اند از ریشه با `pnpm dev` اجرا می‌شود. در حالت محلی درگاه‌ها ابتدا غیرفعال هستند.
+این دستور API را روی پورت 3101 اجرا می‌کند و دیتابیس ماندگار توسعه در `backend/.local/database` می‌سازد. اطلاعات مدیر به‌صورت تصادفی تولید و در `backend/.local/admin.json` ذخیره می‌شود. این پوشه در Git و Docker قرار نمی‌گیرد. فرانت‌اند با `pnpm --dir frontend dev` اجرا می‌شود. در حالت محلی درگاه‌ها ابتدا غیرفعال هستند.
 
 ## بررسی کد و جریان فروش
 
 ```bash
-pnpm typecheck
-pnpm build
+pnpm --dir frontend typecheck
+pnpm --dir frontend build
 pnpm --dir backend build
 pnpm --dir backend verify:commerce
 pnpm --dir backend verify:redstone
@@ -65,6 +73,6 @@ pnpm --dir backend verify:redstone
 
 راهنمای فارسی در [docs/DEPLOYMENT-FA.md](docs/DEPLOYMENT-FA.md) و نمونه reverse proxy در [deployment/Caddyfile.example](deployment/Caddyfile.example) قرار دارد. Compose پروژه `redstone` را روی loopback پورت 3100 قرار می‌دهد و volumeهای مستقل دیتابیس و آپلود می‌سازد.
 
-ساخت standalone در لینوکس با `STANDALONE_BUILD=true` انجام می‌شود. Dockerfile این متغیر را تنظیم می‌کند. خروجی توسعه در `.next` و خروجی تولید در `.next-production` ذخیره می‌شود.
+ساخت standalone در لینوکس با `STANDALONE_BUILD=true` انجام می‌شود. فایل `frontend/Dockerfile` این متغیر را تنظیم می‌کند. خروجی توسعه در `frontend/.next` و خروجی تولید در `frontend/.next-production` ذخیره می‌شود.
 
 دامنه نهایی، قیمت و موجودی واقعی، مشخصات ارسال دستگاه، پذیرنده بانکی، webhook بازیابی رمز و outbox باید پیش از انتشار نهایی پیکربندی شوند. نمونه تنظیمات تولید در `.env.production.example` قرار دارد. فایل‌های secret در Git ثبت نمی‌شوند.

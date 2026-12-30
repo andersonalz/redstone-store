@@ -13,12 +13,16 @@ jobs:
       - uses: pnpm/action-setup@v4
         with:
           version: 10.34.5
+          package_json_file: frontend/package.json
       - uses: actions/setup-node@v4
         with:
           node-version: 24
       - run: pnpm install --frozen-lockfile
+        working-directory: frontend
       - run: pnpm typecheck
+        working-directory: frontend
       - run: pnpm build
+        working-directory: frontend
       - run: pnpm install --frozen-lockfile
         working-directory: backend
       - run: pnpm verify:commerce
@@ -29,5 +33,5 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: docker build --build-arg NEXT_PUBLIC_SITE_URL=https://redstone.example.com -t redstone-frontend .
+      - run: docker build --build-arg NEXT_PUBLIC_SITE_URL=https://redstone.example.com -t redstone-frontend frontend
       - run: docker build -f backend/Dockerfile.production -t redstone-backend backend

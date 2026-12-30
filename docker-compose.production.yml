@@ -39,7 +39,7 @@ services:
     restart: unless-stopped
   frontend:
     build:
-      context: .
+      context: ./frontend
       dockerfile: Dockerfile
       args:
         BACKEND_URL: http://backend:3101
