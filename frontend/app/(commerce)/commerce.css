@@ -264,7 +264,7 @@ button:disabled {
 .auth-aside {
   background:
     linear-gradient(140deg, rgba(23, 59, 46, 0.96), rgba(35, 79, 61, 0.92)),
-    url("/brand/workshop-craft.png") center / cover;
+    url("/images/product/rs-2000-wide.webp") center / cover;
   border-radius: 28px 0 0 28px;
   color: white;
   display: flex;
@@ -2259,7 +2259,7 @@ button.header-action {
 }
 
 .product-sprite {
-  background-image: url("/brand/catalog-models-grid.png");
+  background-image: url("/images/product/rs-2000-wide.webp");
   background-repeat: no-repeat;
   background-size: 205% 205%;
   inset: 0;

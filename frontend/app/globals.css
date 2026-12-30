@@ -401,8 +401,7 @@ img, svg { display: block; max-width: 100%; }
   font-family: "IRANSans";
   src:
     local("IRANSans"),
-    local("IRANSansWeb"),
-    url("/fonts/IRANSans-Regular.woff2") format("woff2");
+    local("IRANSansWeb");
   font-style: normal;
   font-weight: 400;
   font-display: swap;
@@ -412,8 +411,7 @@ img, svg { display: block; max-width: 100%; }
   font-family: "IRANSans";
   src:
     local("IRANSans Medium"),
-    local("IRANSans-Medium"),
-    url("/fonts/IRANSans-Medium.woff2") format("woff2");
+    local("IRANSans-Medium");
   font-style: normal;
   font-weight: 500 600;
   font-display: swap;
@@ -423,8 +421,7 @@ img, svg { display: block; max-width: 100%; }
   font-family: "IRANSans";
   src:
     local("IRANSans Bold"),
-    local("IRANSans-Bold"),
-    url("/fonts/IRANSans-Bold.woff2") format("woff2");
+    local("IRANSans-Bold");
   font-style: normal;
   font-weight: 700 900;
   font-display: swap;
@@ -434,8 +431,7 @@ img, svg { display: block; max-width: 100%; }
   font-family: "IRANSansX";
   src:
     local("IRANSansX"),
-    local("IRANSansX Regular"),
-    url("/fonts/IRANSansX-Regular.woff2") format("woff2");
+    local("IRANSansX Regular");
   font-style: normal;
   font-weight: 400 900;
   font-display: swap;

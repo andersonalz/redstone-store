@@ -123,6 +123,19 @@ try {
   assert.equal(reservedPart.availableStock, 3);
   const orderDetails = await admin(`admin/orders/${order.orderId}/details`);
   assert.ok(JSON.stringify(orderDetails).includes(order.orderNumber));
+  const machineId = created.id;
+  const machineQuote = await customer('checkout/quote', 'POST', {
+    items: [{ productId: machineId, quantity: 1 }], shippingMethod: 'post'
+  }, 201);
+  assert.equal(machineQuote.subtotalToman, 250000000);
+  const machineOrder = await customer('checkout', 'POST', {
+    ...checkoutInput, acceptedQuoteId: machineQuote.quoteId, acceptedQuoteHash: machineQuote.quoteHash,
+    items: [{ productId: machineId, quantity: 1 }], idempotencyKey: randomUUID()
+  }, 201);
+  assert.ok(BigInt(machineOrder.amountRial) > 2147483647n);
+  const reservedMachine = await guest('products/rs-2000-test');
+  assert.equal(reservedMachine.availableStock, 1);
+  console.log('PASS high-value machine checkout and rial totals above the 32-bit integer range');
   console.log('PASS checkout idempotency, stock reservation and administrator order details');
   await customer('support/contact', 'POST', { name: 'مشتری آزمایشی', phone: '09123456789', subject: 'selection', message: 'درخواست راهنمایی خرید قطعه' }, 201);
   const support = await admin('admin/support');

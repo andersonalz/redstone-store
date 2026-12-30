@@ -29,9 +29,7 @@ jobs:
         working-directory: backend
       - run: pnpm verify:redstone
         working-directory: backend
-  containers:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - run: docker build --build-arg NEXT_PUBLIC_SITE_URL=https://redstone.example.com -t redstone-frontend frontend
-      - run: docker build -f backend/Dockerfile.production -t redstone-backend backend
+      - run: pnpm test:zarinpal:integration
+        working-directory: backend
+        env:
+          INTEGRATION_DATABASE_MODE: pglite

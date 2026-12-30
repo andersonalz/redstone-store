@@ -69,10 +69,19 @@ pnpm --dir backend verify:redstone
 
 آزمون `verify:redstone` یک دیتابیس PGlite کاملاً موقت ایجاد می‌کند و migrationها، نقش مدیر و مشتری، ثبت‌نام، قیمت و موجودی دستگاه و قطعات، محاسبه سفارش، صندوق پشتیبانی و پاسخ مدیر را روی API واقعی بررسی می‌کند. کلید و رمزهای آزمون هنگام اجرا تولید می‌شوند. این آزمون پرداخت بانکی واقعی انجام نمی‌دهد. آزمون‌های واحد هماهنگی پرداخت، مرجع بانکی، مبلغ، retry و idempotency در `verify:commerce` اجرا می‌شوند.
 
+آزمون یکپارچه زرین‌پال نیز callback، تأیید مبلغ، جلوگیری از ثبت تکراری، retry، تغییر موجودی و رویداد مالی را با درگاه شبیه‌سازی‌شده و دیتابیس موقت بررسی می‌کند. در PowerShell از ریشه پروژه اجرا کنید.
+
+```powershell
+$env:INTEGRATION_DATABASE_MODE = "pglite"
+pnpm --dir backend test:zarinpal:integration
+```
+
 ## آماده‌سازی استقرار
 
 راهنمای فارسی در [docs/DEPLOYMENT-FA.md](docs/DEPLOYMENT-FA.md) و نمونه reverse proxy در [deployment/Caddyfile.example](deployment/Caddyfile.example) قرار دارد. Compose پروژه `redstone` را روی loopback پورت 3100 قرار می‌دهد و volumeهای مستقل دیتابیس و آپلود می‌سازد.
 
 ساخت standalone در لینوکس با `STANDALONE_BUILD=true` انجام می‌شود. فایل `frontend/Dockerfile` این متغیر را تنظیم می‌کند. خروجی توسعه در `frontend/.next` و خروجی تولید در `frontend/.next-production` ذخیره می‌شود.
+
+ساخت و آزمون کانتینرها برای مرحله سرور در نظر گرفته شده است. بررسی محلی و CI شامل build سورس و آزمون‌های API هستند.
 
 دامنه نهایی، قیمت و موجودی واقعی، مشخصات ارسال دستگاه، پذیرنده بانکی، webhook بازیابی رمز و outbox باید پیش از انتشار نهایی پیکربندی شوند. نمونه تنظیمات تولید در `.env.production.example` قرار دارد. فایل‌های secret در Git ثبت نمی‌شوند.
